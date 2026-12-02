@@ -9,3 +9,7 @@ To preview it locally, run `python3 -m http.server 8000` from the repository roo
 - `favicon.svg`: browser tab icon
 
 Add new projects to the Work section when they’re ready, with a short description and a link to the live site or source.
+
+## Reaction Lab
+
+The homepage includes a keyboard- and touch-friendly reaction-time experiment. `reaction.js` controls the randomized wait, early taps, scoring, and optional best-score storage. The game requires no backend.

@@ -4,10 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Noah Chyi | Front-End Portfolio</title>
-  <meta name="description" content="Noah Chyi’s personal site and front-end portfolio. See how this site was built, explore the source code, and get in touch.">
+  <meta name="description" content="Noah Chyi’s personal site and front-end portfolio. Explore the source code, try the Reaction Lab mini-game, and get in touch.">
   <meta name="theme-color" content="#f8f6ef">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
+  <script src="reaction.js" defer></script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-CDC7TKQK5F"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -22,6 +23,7 @@
     <a class="wordmark" href="#top"><span aria-hidden="true" class="monogram">NC</span> Noah Chyi</a>
     <nav aria-label="Main navigation">
       <a href="#work">Work</a>
+      <a href="#play">Play</a>
       <a href="#about">About</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -33,7 +35,10 @@
         <p class="eyebrow"><span class="dot" aria-hidden="true"></span> Personal site / Front-end portfolio</p>
         <h1 id="intro-heading">Noah<br><em>Chyi.</em></h1>
         <p class="hero-copy">I’m learning front-end development by building for the web, starting with this site.</p>
-        <a class="button primary" href="#work">Explore my work <span aria-hidden="true">↓</span></a>
+        <div class="hero-actions">
+          <a class="button primary" href="#play">Play Reaction Lab <span aria-hidden="true">↗</span></a>
+          <a class="button secondary" href="#work">See my work <span aria-hidden="true">↓</span></a>
+        </div>
       </div>
       <div class="hero-art" aria-hidden="true">
         <span class="art-label">THE WEB / VOL. 01</span>
@@ -75,8 +80,37 @@
       </article>
     </section>
 
+    <section class="section playground" id="play" aria-labelledby="play-heading">
+      <div class="play-head">
+        <div>
+          <p class="eyebrow section-label"><span>02</span> / Playground</p>
+          <h2 id="play-heading">Reaction Lab</h2>
+        </div>
+        <p>A little JavaScript experiment. Start a round, wait for the signal, then tap as fast as you can.</p>
+      </div>
+      <div class="reaction" data-reaction-lab>
+        <p id="reaction-instructions" class="sr-only">Press Start, wait for the button to say “Tap now”, then press it again. You can use your keyboard or tap the screen.</p>
+        <button class="reaction-pad" type="button" data-pad data-phase="idle" aria-describedby="reaction-instructions" hidden>
+          <span class="reaction-code" aria-hidden="true"><span data-mode>STANDBY</span><span>LAB&nbsp;01</span></span>
+          <span class="reaction-signal" aria-hidden="true" data-signal>◎</span>
+          <strong data-label>Start round</strong>
+          <span class="reaction-step" aria-hidden="true" data-step>Click, tap, or use your keyboard</span>
+        </button>
+        <div class="reaction-stats" data-stats hidden>
+          <p class="eyebrow">Your scorecard</p>
+          <dl>
+            <div><dt>Last round</dt><dd data-last>–</dd></div>
+            <div><dt>Personal best</dt><dd data-best>–</dd></div>
+          </dl>
+          <p class="reaction-note">Your best time stays on this device.</p>
+        </div>
+        <p class="sr-only" role="status" aria-atomic="true" data-status></p>
+        <noscript><p>Enable JavaScript to play Reaction Lab.</p></noscript>
+      </div>
+    </section>
+
     <section class="section about" id="about" aria-labelledby="about-heading">
-      <div><p class="eyebrow section-label"><span>02</span> / About</p><h2 id="about-heading">A little about me</h2></div>
+      <div><p class="eyebrow section-label"><span>03</span> / About</p><h2 id="about-heading">A little about me</h2></div>
       <div class="about-copy">
         <p>I’m Noah. I started with HTML and CSS, and I’m learning JavaScript so I can build pages people can interact with, not just read.</p>
         <p>Small projects help me learn the whole process: write the code, try it on a phone, and put it online.</p>
@@ -84,7 +118,7 @@
     </section>
 
     <section class="contact" id="contact" aria-labelledby="contact-heading">
-      <div><p class="eyebrow section-label"><span>03</span> / Contact</p><h2 id="contact-heading">Say hello.</h2><p>Have a question or want to talk about a project?</p></div>
+      <div><p class="eyebrow section-label"><span>04</span> / Contact</p><h2 id="contact-heading">Say hello.</h2><p>Have a question or want to talk about a project?</p></div>
       <div class="contact-links">
         <a class="button primary" href="mailto:qikt77@gmail.com">Email me <span aria-hidden="true">↗</span></a>
         <a class="button secondary" href="https://github.com/NoahChyi">GitHub <span aria-hidden="true">↗</span></a>
